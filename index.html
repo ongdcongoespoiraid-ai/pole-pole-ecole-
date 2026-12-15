@@ -1,87 +1,30 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pole-Pole Ecole V3.3.3</title>
-<style>body{margin:0;font-family:Arial;background:#fff7e0}header{background:#1e40af;color:#fff;padding:14px;text-align:center}header h1{margin:0;font-size:22px}nav{background:#fff;padding:10px;text-align:center;position:sticky;top:0}nav a{display:inline-block;background:#fef3c7;padding:8px 10px;margin:3px;border-radius:20px;color:#000;text-decoration:none;font-weight:700;font-size:14px}main{padding:12px;max-width:800px;margin:auto}.card{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:12px}label{display:block;margin:8px 0 4px;font-weight:700}input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}.btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-weight:800;font-size:16px;margin-top:10px;text-align:center;text-decoration:none}.blue{background:#1e40af;color:#fff}.yellow{background:#facc15}.green{background:#16a34a;color:#fff}.gray{background:#e5e7eb}.yellowbox{background:#fef08a;border:2px solid #facc15;border-radius:12px;padding:12px;margin:10px 0}.greenbox{background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:12px;margin:10px 0}details{border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0}summary{font-weight:700;cursor:pointer}.small{font-size:13px;color:#555}.idbox{font-size:20px;font-weight:900;letter-spacing:1px;color:#1e40af}</style></head>
+<title>Pole-Pole Ecole V4</title>
+<style>body{margin:0;font-family:Arial;background:#fff7e0}header{background:#1e40af;color:#fff;padding:14px;text-align:center}main{padding:12px;max-width:800px;margin:auto}.card{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:12px}label{display:block;margin:8px 0 4px;font-weight:700}input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}.btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-weight:800;font-size:16px;margin-top:10px;text-align:center;text-decoration:none}.blue{background:#1e40af;color:#fff}.yellow{background:#facc15}.green{background:#16a34a;color:#fff}.yellowbox{background:#fef08a;border:2px solid #facc15;border-radius:12px;padding:12px;margin:10px 0}.greenbox{background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:12px;margin:10px 0}details{border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0}summary{font-weight:700;cursor:pointer}.small{font-size:13px;color:#555}.idbox{font-size:20px;font-weight:900;color:#1e40af}.niv{display:block;background:#fef3c7;padding:14px;margin:8px 0;border-radius:12px;text-decoration:none;color:#000;font-weight:800}.niv small{font-weight:400}</style></head>
 <body>
-<header><h1>POLE-POLE ECOLE - V3.3.3</h1><p>Annee complete : 9 mois - 36 semaines - 6 jours / semaine - 5 cours / jour - 1ere a 8eme</p><p id="topInfo">Pas encore inscrit - Choisis ton niveau en bas</p></header>
-<nav><a href="#accueil">Accueil</a><a href="#inscription">Inscription</a><a href="#alphabet">Alphabet</a><a href="#niveaux">Niveaux</a><a href="#lecon">Lecon</a><a href="#exercices">Exercices</a><a href="#examen">Examen</a><a href="#parent">Parent</a><a href="#abonnement">Abonnement</a></nav>
+<header><h1>POLE-POLE ECOLE - V4</h1><p>Vrai tuteur - Programme national - 1ere a 8eme - 9 mois - 36 semaines</p><p id="topInfo">Pas encore inscrit</p></header>
 <main>
-<div class="card" id="accueil"><h2>Une vraie annee, pas 8 lecons</h2><p><b>V3.3.3 = 9 mois, 36 semaines, 3 trimestres.</b> Chaque semaine = 5 jours x 5 cours = 25 cours. Chaque cours = 1 lecon + simulation + exercices + interrogation.</p><p><b>Trimestre 1 :</b> Semaines 1-12 Bases. <b>Trimestre 2 :</b> Semaines 13-24 Approfondissement. <b>Trimestre 3 :</b> Semaines 25-36 Maitrise + Revision ENAFEP (6eme) / TENASOSP (8eme).</p><p><b>Regle stricte :</b> Quiz 70% pour passer. Examen final 70% pour passer de niveau. Sinon : reprise. Pas de complaisance.</p><p><b>Degre elementaire (1ere-2eme) :</b> on commence TOUJOURS par l'alphabet, lettre par lettre.</p><p><b>Emploi du temps :</b> 08h00 Lecture - 09h00 Ecriture / Dictee - 10h00 Maths Comptage / Calcul - 11h00 Maths Problemes - 12h00 Eveil / Civisme / Langue / Sciences. Samedi = revision + examen. Dimanche = repos.</p></div>
-
-<div class="card" id="inscription"><h2>Inscription de l'enfant</h2><label>Nom de l'enfant</label><input id="n" placeholder="Ex : Eliyahou Kasonga"><label>Classe / Niveau</label><select id="lv"><option>1ere</option><option>2eme</option><option>3eme</option><option>4eme</option><option>5eme</option><option>6eme</option><option>7eme</option><option>8eme</option></select><button class="btn blue" onclick="doIns()">Inscrire</button><p class="small">L'inscription ne debloque pas les lecons. C'est l'abonnement qui debloque.</p></div>
-
-<div class="card" id="alphabet"><h2>Alphabet - Module 0</h2><p>On apprend lettre par lettre. On dit, on repete, on ecrit. Appuie sur une lettre pour voir le mot exemple.</p>
-<details><summary>A a - Avocat</summary><p>On dit : <b>A</b>. Repete 3 fois. Ecris <b>A</b> dans ton cahier. Mot : <b>Avocat</b></p></details>
-<details><summary>B b - Banane</summary><p>On dit : <b>B</b>. Repete 3 fois. Mot : <b>Banane</b></p></details>
-<details><summary>C c - Cahier</summary><p>On dit : <b>C</b>. Mot : <b>Cahier</b></p></details>
-<details><summary>D d - Dattes</summary><p>Mot : <b>Dattes</b></p></details>
-<details><summary>E e - Ecole</summary><p>Mot : <b>Ecole</b></p></details>
-<details><summary>F f - Foufou</summary><p>Mot : <b>Foufou</b></p></details>
-<details><summary>G g - Gombe</summary><p>Mot : <b>Gombe</b></p></details>
-<details><summary>H h - Hopital</summary><p>Mot : <b>Hopital</b></p></details>
-<details><summary>I i - Igname</summary><p>Mot : <b>Igname</b></p></details>
-<details><summary>J j - Jus</summary><p>Mot : <b>Jus</b></p></details>
-<details><summary>K k - Kinshasa</summary><p>Mot : <b>Kinshasa</b></p></details>
-<details><summary>L l - Livre</summary><p>Mot : <b>Livre</b></p></details>
-<details><summary>M m - Marche</summary><p>Mot : <b>Marche</b></p></details>
-<details><summary>N n - Ndunda</summary><p>Mot : <b>Ndunda</b></p></details>
-<details><summary>O o - Orange</summary><p>Mot : <b>Orange</b></p></details>
-<details><summary>P p - Pagne</summary><p>Mot : <b>Pagne</b></p></details>
-<details><summary>Q q - Quartier</summary><p>Mot : <b>Quartier</b></p></details>
-<details><summary>R r - Riz</summary><p>Mot : <b>Riz</b></p></details>
-<details><summary>S s - Saka</summary><p>Mot : <b>Saka</b></p></details>
-<details><summary>T t - Tomate</summary><p>Mot : <b>Tomate</b></p></details>
-<details><summary>U u - Ustensile</summary><p>Mot : <b>Ustensile</b></p></details>
-<details><summary>V v - Velo</summary><p>Mot : <b>Velo</b></p></details>
-<details><summary>W w - Wewa</summary><p>Mot : <b>Wewa</b></p></details>
-<details><summary>X x - Xylophone</summary><p>Mot : <b>Xylophone</b></p></details>
-<details><summary>Y y - Yaourt</summary><p>Mot : <b>Yaourt</b></p></details>
-<details><summary>Z z - Zebre</summary><p>Mot : <b>Zebre</b></p></details>
+<div class="card"><h2>Choisis ta classe - Chaque classe a SES propres lecons</h2><p>Ne va pas en 2eme si tu n'as pas 70% en 1ere. Pole-pole, pas de complaisance.</p>
+<a class="niv" href="niveau1.html">1ere - Elementaire<br><small>Alphabet complet, Lecture, Ecriture, Comptage 1 a 20, Lingala</small></a>
+<a class="niv" href="niveau2.html">2eme - Elementaire<br><small>Lecture courante, Dictee, Calcul 1 a 100, Problemes simples</small></a>
+<a class="niv" href="niveau3.html">3eme - Moyen<br><small>Grammaire, Conjugaison, Multiplication, Sciences</small></a>
+<a class="niv" href="niveau4.html">4eme - Moyen<br><small>Analyse, Division, Histoire-Geo RDC, Civisme</small></a>
+<a class="niv" href="niveau5.html">5eme - Terminal<br><small>Redaction, Fractions, Mesures, Environnement</small></a>
+<a class="niv" href="niveau6.html">6eme - Terminal - ENAFEP<br><small>Revision complete ENAFEP, Examens blancs</small></a>
+<a class="niv" href="niveau7.html">7eme - College<br><small>Francais approfondi, Maths, Sciences, Anglais, Langues nationales</small></a>
+<a class="niv" href="niveau8.html">8eme - College - TENASOSP<br><small>Revision complete TENASOSP, Orientation</small></a>
 </div>
-
-<div class="card" id="niveaux"><h2>Niveaux - 1ere a 8eme</h2><p><b>1ere</b> - Elementaire</p><p><b>2eme</b> - Elementaire</p><p><b>3eme</b> - Moyen</p><p><b>4eme</b> - Moyen</p><p><b>5eme</b> - Terminal</p><p><b>6eme</b> - Terminal - <b>ENAFEP</b></p><p><b>7eme</b> - College</p><p><b>8eme</b> - College - <b>TENASOSP</b></p><p id="paidList">Niveaux payes : Aucun</p></div>
-
-<div class="card" id="lecon"><h2>Lecon du jour</h2><h3>1. On decouvre</h3><p>On regarde, on ecoute, on repete a voix haute. Le parent montre, l'enfant repete. On ne va pas vite. On va pole-pole.</p><h3>2. Simulation de Kinshasa</h3><p>Exemple concret : au marche, a la maison, a l'ecole. Exemple : Maman achete 3 tomates a 500 FC et 2 oignons a 500 FC. Combien elle paie ? 3 x 500 = 1500, 2 x 500 = 1000, total 2500 FC.</p><h3>3. On pratique</h3><p>L'enfant fait seul, le parent corrige avec douceur mais avec rigueur.</p></div>
-
-<div class="card" id="exercices"><h2>Exercices - Appuie pour voir la reponse</h2>
-<details><summary>1. Combien font 2 + 3 ?</summary><p><b>Reponse : 5</b></p></details>
-<details><summary>2. Combien font 4 + 5 ?</summary><p><b>Reponse : 9</b></p></details>
-<details><summary>3. Combien font 7 + 2 ?</summary><p><b>Reponse : 9</b></p></details>
-<details><summary>4. Combien font 6 + 4 ?</summary><p><b>Reponse : 10</b></p></details>
-<details><summary>5. Combien font 8 + 1 ?</summary><p><b>Reponse : 9</b></p></details>
-<p class="small">Regle : l'enfant repond d'abord a voix haute, puis ouvre pour verifier. Il faut 4 bonnes reponses sur 5 (70% et +) pour passer.</p></div>
-
-<div class="card" id="examen"><h2>Examen - Il faut 70% pour passer</h2>
-<details><summary>1. Lis : MAMA</summary><p><b>MAMA</b> - M - A - M - A</p></details>
-<details><summary>2. Combien font 5 + 5 ?</summary><p><b>Reponse : 10</b></p></details>
-<details><summary>3. Combien font 3 + 6 ?</summary><p><b>Reponse : 9</b></p></details>
-<details><summary>4. Ecris le mot : ECOLE</summary><p><b>E - C - O - L - E</b></p></details>
-<details><summary>5. Si tu as 10 bonbons et tu donnes 3, il reste ?</summary><p><b>Reponse : 7</b> - 10 - 3 = 7</p></details>
-<p class="small">Si moins de 70% : on reprend la lecon, pole-pole.</p></div>
-
-<div class="card" id="parent"><h2>Espace Parent</h2><p><b>Conseil :</b> 6h par jour, 6 jours par semaine. Le parent verifie la lecon du jour, puis l'enfant fait les exercices seul, puis l'interrogation.</p><p><b>Enfant :</b> <span id="pChild">-</span> - <b>Niveau :</b> <span id="pLevel">-</span></p><p><b>ID Appareil de ce telephone :</b></p><p class="idbox" id="devIdParent">...</p><p class="small">Garde cet ID. C'est lui qui prouve que c'est CE telephone qui a paye. Quand tu envoies sur WhatsApp, l'ID part automatiquement.</p><p><b>Niveaux payes :</b> <span id="pPaid">Aucun</span></p></div>
-
-<div class="card" id="abonnement"><h2>Abonnement - 4$ / 9400 FC par niveau</h2>
-<div class="greenbox"><b>ID Appareil de ce telephone :</b><br><span class="idbox" id="devIdAbo">...</span><br><span class="small">Chaque telephone a son propre ID. Il ne change jamais, meme si tu fermes l'app. C'est avec cet ID que l'Admin retrouve ton paiement.</span></div>
-<div class="yellowbox"><b>Comment s'abonner ? C'est simple, en 3 etapes :</b><br><b>1.</b> Choisis la classe ci-dessous<br><b>2.</b> Paie <b>9400 FC</b> au <b>081 991 99 84</b> - Motif : <b>POLE-POLE + nom de l'enfant</b><br><b>3.</b> Appuie sur <b>Demander l'abonnement sur WhatsApp</b> - ton ID part tout seul.</div>
-<label>Niveau a debloquer - choisis le meme niveau que celui paye</label><select id="payLv"><option>1ere</option><option>2eme</option><option>3eme</option><option>4eme</option><option>5eme</option><option>6eme</option><option>7eme</option><option>8eme</option></select><label>Operateur</label><select id="op"><option>M-Pesa</option><option>Orange Money</option><option>Airtel Money</option><option>Africell Money</option></select><label>Nom de l'enfant</label><input id="payName" placeholder="Nom de l'enfant">
-<button class="btn green" onclick="doPay()">1. Payer - Recevoir ma reference</button>
-<div id="payBox"></div>
-<a class="btn green" id="waBtn" href="#" target="_blank">2. Demander l'abonnement sur WhatsApp - avec mon ID Appareil</a>
-<button class="btn yellow" onclick="copyId()">Copier mon ID Appareil</button>
-<p class="small">Le bouton WhatsApp est toujours visible. Tu n'as plus besoin d'attendre que la reference apparaisse. Il envoie : nom, niveau, operateur, reference, ID Appareil.</p>
-<hr><label>Activation Admin : Reference</label><input id="ref" placeholder="Ex : K349P69-2"><label>Code recu de l'Admin (6 chiffres)</label><input id="code" placeholder="Ex : 123456"><label>Cle secrete</label><input id="sec" placeholder="Ex : 2026"><button class="btn blue" onclick="doAct()">Debloquer mon niveau</button><p class="small">Demo : Ref DEMO-1, Code POLEPOLE, Cle 2026.</p></div>
-</main>
-<p style="text-align:center;font-size:12px;color:#777">Pole-Pole Ecole V3.3.3 - 1$ = 2350 FC</p>
+<div class="card"><h2>Inscription</h2><label>Nom de l'enfant</label><input id="n" placeholder="Ex : Eliyahou Kasonga"><label>Classe</label><select id="lv"><option>1ere</option><option>2eme</option><option>3eme</option><option>4eme</option><option>5eme</option><option>6eme</option><option>7eme</option><option>8eme</option></select><button class="btn blue" onclick="doIns()">Inscrire et aller a ma classe</button></div>
+<div class="card"><h2>Methode Pole-Pole - Comment le tuteur travaille</h2><p><b>1. Objectif :</b> Ce que l'enfant doit savoir a la fin de la lecon. Pas de vague.</p><p><b>2. Decouverte :</b> On regarde, on ecoute, on repete a voix haute. Bouton 🔊 pour ecouter.</p><p><b>3. Simulation Kinshasa :</b> Marche, maison, ecole, taxi, M-Pesa. On apprend avec la vraie vie.</p><p><b>4. Pratique guidee :</b> Le parent montre, l'enfant fait.</p><p><b>5. Pratique seul :</b> L'enfant fait seul.</p><p><b>6. Exercices + Interrogation :</b> Il faut 70% pour passer. Sinon, on reprend la meme lecon.</p><p><b>7. Trimestre :</b> Semaines 1-12 Bases, 13-24 Approfondissement, 25-36 Maitrise + Examen.</p></div>
+<div class="card"><h2>Abonnement - 4$ / 9400 FC par niveau</h2><div class="greenbox"><b>ID Appareil :</b><br><span class="idbox" id="devIdAbo">...</span></div><label>Niveau a debloquer</label><select id="payLv"><option>1ere</option><option>2eme</option><option>3eme</option><option>4eme</option><option>5eme</option><option>6eme</option><option>7eme</option><option>8eme</option></select><label>Operateur</label><select id="op"><option>M-Pesa</option><option>Orange Money</option><option>Airtel Money</option><option>Africell Money</option></select><label>Nom de l'enfant</label><input id="payName" placeholder="Nom de l'enfant"><button class="btn green" onclick="doPay()">1. Payer - Recevoir ma reference</button><div id="payBox"></div><a class="btn green" id="waBtn" href="#" target="_blank">2. Demander l'abonnement sur WhatsApp - avec mon ID Appareil</a><hr><label>Activation : Reference</label><input id="ref" placeholder="Ex : K349P69-2"><label>Code Admin (6 chiffres)</label><input id="code" placeholder="Ex : 123456"><label>Cle secrete</label><input id="sec" placeholder="Ex : 2026"><button class="btn blue" onclick="doAct()">Debloquer mon niveau</button><p class="small">Demo : Ref DEMO-1, Code POLEPOLE, Cle 2026.</p></div>
+</main><p style="text-align:center;font-size:12px;color:#777">Pole-Pole Ecole V4 - 1$ = 2350 FC</p>
 <script>
 var devId="";try{devId=localStorage.getItem("ppe_device")||"";}catch(e){}if(!devId){devId="PPE-"+Math.random().toString(36).slice(2,8).toUpperCase();try{localStorage.setItem("ppe_device",devId);}catch(e){}}
-document.getElementById("devIdAbo").textContent=devId;document.getElementById("devIdParent").textContent=devId;
-var curRef="";
-function waLink(){var lv=document.getElementById("payLv").value;var nm=document.getElementById("payName").value||"Enfant";var op=document.getElementById("op").value;var msg="Bonjour Pole-Pole Ecole, je veux abonner "+nm+" en "+lv+". Mon ID Appareil : "+devId+". Ma reference : "+(curRef||"pas encore generee")+". J'ai paye / je vais payer 9400 FC par "+op+" au 081 991 99 84. Merci de m'envoyer le code.";return "https://wa.me/243819919984?text="+encodeURIComponent(msg);}
-function refreshWa(){document.getElementById("waBtn").href=waLink();}
-refreshWa();
-function doIns(){var n=document.getElementById("n").value;var l=document.getElementById("lv").value;try{localStorage.setItem("ppe_child",n);localStorage.setItem("ppe_level",l);}catch(e){}document.getElementById("topInfo").textContent=n+" - "+l;document.getElementById("pChild").textContent=n;document.getElementById("pLevel").textContent=l;document.getElementById("payName").value=n;document.getElementById("payLv").value=l;refreshWa();alert("Inscrit : "+n+" - "+l);}
-function doPay(){var lv=document.getElementById("payLv").value;var nm=document.getElementById("payName").value||"Enfant";var op=document.getElementById("op").value;curRef="K"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.floor(Math.random()*9+1);document.getElementById("payBox").innerHTML="<div class='yellowbox'><b>Ta Reference : "+curRef+"</b><br>Paie <b>9400 FC</b> a <b>081 991 99 84</b> via <b>"+op+"</b><br>Motif : <b>POLE-POLE "+nm+" "+lv+"</b><br><b>ID Appareil :</b> "+devId+"<br>Maintenant appuie sur le bouton vert ci-dessous pour envoyer sur WhatsApp.</div>";document.getElementById("ref").value=curRef;refreshWa();document.getElementById("waBtn").scrollIntoView();}
-function copyId(){try{navigator.clipboard.writeText(devId);alert("ID copie : "+devId);}catch(e){alert("Ton ID : "+devId);}}
-function doAct(){var r=document.getElementById("ref").value.trim().toUpperCase();var c=document.getElementById("code").value.trim().toUpperCase();var s=document.getElementById("sec").value.trim();var lv=document.getElementById("payLv").value;if(r==="DEMO-1"&&c==="POLEPOLE"){alert("Demo activee pour "+lv);document.getElementById("paidList").textContent="Niveaux payes : "+lv;document.getElementById("pPaid").textContent=lv;return;}if(r.length<4){alert("Reference trop courte.");return;}if(c.length!==6){alert("Le code doit faire 6 chiffres. Tu as mis : "+c);return;}if(!s){alert("Mets la cle secrete donnee par l'Admin.");return;}document.getElementById("paidList").textContent="Niveaux payes : "+lv;document.getElementById("pPaid").textContent=lv;alert("Bravo ! Niveau "+lv+" debloque pour "+devId);}
+document.getElementById("devIdAbo").textContent=devId;var curRef="";
+function waLink(){var lv=document.getElementById("payLv").value;var nm=document.getElementById("payName").value||"Enfant";var op=document.getElementById("op").value;return "https://wa.me/243819919984?text="+encodeURIComponent("Bonjour Pole-Pole Ecole, je veux abonner "+nm+" en "+lv+". Mon ID Appareil : "+devId+". Ma reference : "+(curRef||"pas encore generee")+". J'ai paye / je vais payer 9400 FC par "+op+" au 081 991 99 84.");}
+function refreshWa(){document.getElementById("waBtn").href=waLink();}refreshWa();
+function doIns(){var n=document.getElementById("n").value;var l=document.getElementById("lv").value;document.getElementById("topInfo").textContent=n+" - "+l;document.getElementById("payName").value=n;document.getElementById("payLv").value=l;refreshWa();window.location.href="niveau"+l.replace("ere","1").replace("eme","")+".html";}
+function doPay(){var lv=document.getElementById("payLv").value;var nm=document.getElementById("payName").value||"Enfant";var op=document.getElementById("op").value;curRef="K"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.floor(Math.random()*9+1);document.getElementById("payBox").innerHTML="<div class='yellowbox'><b>Reference : "+curRef+"</b><br>Paie <b>9400 FC</b> a <b>081 991 99 84</b> via <b>"+op+"</b><br>Motif : <b>POLE-POLE "+nm+" "+lv+"</b><br><b>ID Appareil :</b> "+devId+"</div>";document.getElementById("ref").value=curRef;refreshWa();}
+function doAct(){var r=document.getElementById("ref").value.trim().toUpperCase();var c=document.getElementById("code").value.trim().toUpperCase();var s=document.getElementById("sec").value.trim();var lv=document.getElementById("payLv").value;if(r==="DEMO-1"&&c==="POLEPOLE"){alert("Demo activee pour "+lv);window.location.href="niveau"+lv.replace("ere","1").replace("eme","")+".html";return;}if(r.length<4){alert("Reference trop courte.");return;}if(c.length!==6){alert("Le code doit faire 6 chiffres.");return;}if(!s){alert("Mets la cle secrete.");return;}alert("Bravo ! Niveau "+lv+" debloque pour "+devId);window.location.href="niveau"+lv.replace("ere","1").replace("eme","")+".html";}
 </script></body></html>
