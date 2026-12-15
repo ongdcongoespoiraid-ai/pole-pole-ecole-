@@ -1,76 +1,100 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pole-Pole École V3.3</title><meta name="theme-color" content="#1e40af">
+<title>ADMIN - Pole-Pole École V3.3</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff7e0;color:#222}
-header{background:#1e40af;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:12px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#fff;position:sticky;top:78px;z-index:9}
-nav button{white-space:nowrap;border:0;background:#fef3c7;padding:9px 12px;border-radius:20px;font-weight:700;cursor:pointer}
-nav button.on{background:#1e40af;color:#fff}
-main{padding:12px;max-width:800px;margin:auto}
-.card{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:12px}
-label{display:block;margin:8px 0 4px;font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff;padding:12px}
+h1{font-size:20px;text-align:center;margin:6px 0}h2{font-size:16px;margin:14px 0 8px}
+.card{background:#fff;color:#222;border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;margin:10px 0 4px;font-weight:700}
 input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
 .btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
-.blue{background:#1e40af;color:#fff}.yellow{background:#facc15}.green{background:#16a34a;color:#fff}.gray{background:#e5e7eb}
-.yellowbox{background:#fef08a;border:2px solid #facc15;border-radius:12px;padding:12px;margin:10px 0}
-table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}
-.opt{display:block;width:100%;text-align:left;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:16px;cursor:pointer}
-.small{font-size:13px;color:#555}footer{text-align:center;padding:14px;font-size:12px;color:#777}
+.blue{background:#1e40af;color:#fff}.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}.gray{background:#e5e7eb}
+.codebox{background:#fef08a;border:2px solid #facc15;border-radius:12px;padding:12px;text-align:center;margin-top:12px}
+.code{font-size:34px;font-weight:900;letter-spacing:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:7px;text-align:left}
+.small{font-size:12px;color:#aaa;text-align:center}
 </style></head>
 <body>
-<header><h1>🎓 POLE-POLE ÉCOLE — V3.3</h1><p>Année complète : 9 mois • 36 semaines • 6 jours / semaine • 5 cours / jour • 1ère à 8ème</p><p id="topInfo">👤 Pas encore inscrit</p></header>
-<nav id="menu"></nav><main id="app"></main>
-<footer>Pole-Pole École V3.3 © 2026 — 1$ = 2 350 FC</footer>
+<h1>🔒 ADMIN — POLE-POLE ÉCOLE V3.3</h1>
+<p class="small">Fichier privé — Ne jamais publier sur GitHub — 1$ = 2 350 FC</p>
+
+<div class="card">
+<h2>1. Vérifier le paiement du parent</h2>
+<label>Nom de l'enfant</label>
+<input id="child" placeholder="Ex : Eliyahou Kasonga">
+<label>Niveau payé — ATTENTION : mets le même niveau que le parent a demandé</label>
+<select id="level"><option>1ère</option><option>2ème</option><option>3ème</option><option>4ème</option><option>5ème</option><option>6ème</option><option>7ème</option><option>8ème</option></select>
+<label>Référence du parent (reçue sur WhatsApp)</label>
+<input id="ref" placeholder="Ex : K349P69-2">
+<label>Opérateur</label>
+<select id="op"><option>M-Pesa</option><option>Orange Money</option><option>Airtel Money</option><option>Africell Money</option></select>
+<label>Montant reçu (FC)</label>
+<input id="amount" type="number" value="9400">
+<label>Clé secrète Admin</label>
+<input id="secret" placeholder="Ex : 1234" value="1234">
+<button class="btn blue" onclick="generate()">🔑 Générer le code d'activation</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>2. Envoyer le code au parent</h2>
+<button class="btn green" onclick="sendWA()">📲 Ouvrir WhatsApp avec le message</button>
+<button class="btn gray" onclick="copyCode()">📋 Copier juste le code</button>
+</div>
+
+<div class="card">
+<h2>3. Historique des abonnements</h2>
+<p class="small">Tout reste dans ton téléphone. Note les codes importants dans ton cahier.</p>
+<div id="history"></div>
+<button class="btn red" onclick="clearAll()">🗑️ Effacer tout l'historique</button>
+</div>
+
 <script>
-const LEVELS=["1ère","2ème","3ème","4ème","5ème","6ème","7ème","8ème"];
-const DEGRE={"1ère":"Élémentaire","2ème":"Élémentaire","3ème":"Moyen","4ème":"Moyen","5ème":"Terminal","6ème":"Terminal","7ème":"Collège","8ème":"Collège"};
-const ALPHA=["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
-const SUBJECTS=["Français — Lecture","Français — Écriture / Dictée","Maths — Comptage / Calcul","Maths — Problèmes","Éveil / Civisme / Langue / Sciences"];
-let S=JSON.parse(localStorage.getItem("ppe33")||"null")||{child:"",level:"1ère",week:1,paid:[],score:0};
-function save(){localStorage.setItem("ppe33",JSON.stringify(S));top();}
-function top(){document.getElementById("topInfo").textContent="👤 "+(S.child||"Pas encore inscrit")+" • "+S.level+" • "+DEGRE[S.level]+" • Semaine "+S.week+" • Trimestre "+(S.week<=12?1:S.week<=24?2:3)+" • Payés : "+S.paid.length;}
-const TABS=[["accueil","🏠 Accueil"],["inscription","👤 Inscription"],["alphabet","🔤 Alphabet"],["niveaux","📚 Niveaux"],["lecon","📖 Leçon"],["exercices","✏️ Exercices"],["examen","🏆 Examen"],["parent","👨‍👩‍👧 Parent"],["abonnement","💳 Abonnement"]];
-let tab="accueil";
-function menu(){document.getElementById("menu").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join("");}
-function go(t){tab=t;menu();render();}
-function render(){
-const A=document.getElementById("app");
-if(tab==="accueil")A.innerHTML=`<div class="card"><h2>Une vraie année, pas 8 leçons</h2><p><b>V3.3 = 9 mois, 36 semaines, 3 trimestres.</b> Chaque semaine = 5 jours × 5 cours = 25 cours. Chaque cours = 1 leçon + simulation + exercices + interrogation.</p><p><b>Trimestre 1 :</b> Semaines 1-12 — Bases. <b>Trimestre 2 :</b> Semaines 13-24 — Approfondissement. <b>Trimestre 3 :</b> Semaines 25-36 — Maîtrise + Révision ENAFEP (6ème) / TENASOSP (8ème).</p><p><b>Règle stricte :</b> Quiz 70% pour passer la leçon. Examen de trimestre 70% pour passer au trimestre suivant. Examen final 70% pour passer de niveau. Sinon : reprise.</p><p><b>Degré élémentaire (1ère-2ème) :</b> on commence TOUJOURS par l'alphabet, lettre par lettre.</p><button class="btn blue" onclick="go('alphabet')">🔤 Commencer par l'Alphabet</button><button class="btn yellow" onclick="go('inscription')">➡️ Inscrire mon enfant</button></div><div class="card"><h2>Emploi du temps type — 6h / jour</h2><table><tr><th>Heure</th><th>Cours</th></tr><tr><td>08h00</td><td>1. Français — Lecture</td></tr><tr><td>09h00</td><td>2. Français — Écriture / Dictée</td></tr><tr><td>10h00</td><td>3. Maths — Comptage / Calcul</td></tr><tr><td>11h00</td><td>4. Maths — Problèmes</td></tr><tr><td>12h00</td><td>5. Éveil / Civisme / Langue / Sciences</td></tr></table><p class="small">Samedi = révision + examen de la semaine. Dimanche = repos.</p></div>`;
-if(tab==="inscription")A.innerHTML=`<div class="card"><h2>👤 Inscription de l'enfant</h2><label>Nom de l'enfant</label><input id="n" value="${S.child}" placeholder="Ex : Eliyahou Kasonga"><label>Classe / Niveau</label><select id="lv">${LEVELS.map(l=>`<option ${l===S.level?'selected':''}>${l}</option>`).join("")}</select><button class="btn blue" onclick="doIns()">✅ Inscrire</button><p class="small">L'inscription ne débloque pas les leçons. C'est l'abonnement qui débloque.</p></div>`;
-if(tab==="alphabet")A.innerHTML=`<div class="card"><h2>🔤 Alphabet — Module 0</h2><p>On apprend lettre par lettre. On dit, on répète, on écrit.</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${ALPHA.map((l,i)=>`<button class="btn gray" onclick="showAlpha('${l}',${i})" style="margin:0;font-size:20px">${l}</button>`).join("")}</div><div id="alphaBox"></div></div>`;
-if(tab==="niveaux")A.innerHTML=`<div class="card"><h2>📚 Niveaux — 1ère à 8ème</h2>${LEVELS.map(l=>`<p><b>${l}</b> — ${DEGRE[l]} — ${l==="6ème"?"ENAFEP":l==="8ème"?"TENASOSP":"Programme national"} — <button onclick="pickLevel('${l}')">Choisir</button> ${S.paid.includes(l)?"✅ Payé":"🔒 Non payé"}</p>`).join("")}</div>`;
-if(tab==="lecon")A.innerHTML=leconHTML();
-if(tab==="exercices")A.innerHTML=exHTML();
-if(tab==="examen")A.innerHTML=examHTML();
-if(tab==="parent")A.innerHTML=`<div class="card"><h2>👨‍👩‍👧 Espace Parent</h2><p><b>Enfant :</b> ${S.child||"—"}</p><p><b>Niveau :</b> ${S.level} — ${DEGRE[S.level]}</p><p><b>Semaine :</b> ${S.week} / 36</p><p><b>Niveaux payés :</b> ${S.paid.join(", ")||"Aucun"}</p><button class="btn yellow" onclick="go('abonnement')">💳 Voir l'abonnement</button></div>`;
-if(tab==="abonnement")A.innerHTML=`<div class="card"><h2>💳 Abonnement — 4$ / 9 400 FC par niveau</h2><div class="yellowbox"><b>⚠️ Comment s'abonner ? C'est simple, en 3 étapes :</b><br><b>1.</b> Choisis la classe ci-dessous<br><b>2.</b> Paie <b>9 400 FC</b> au <b>081 991 99 84</b> — Motif : <b>POLE-POLE + nom de l'enfant</b><br><b>3.</b> Appuie sur <b>📲 Envoyer la preuve sur WhatsApp</b>, puis colle le code que je t'envoie.</div><label>Niveau à débloquer — TRÈS IMPORTANT : choisis le même niveau que celui payé</label><select id="payLv">${LEVELS.map(l=>`<option ${l===S.level?'selected':''}>${l}</option>`).join("")}</select><label>Opérateur</label><select id="op"><option>M-Pesa</option><option>Orange Money</option><option>Airtel Money</option><option>Africell Money</option></select><label>Nom de l'enfant</label><input id="payName" value="${S.child}" placeholder="Nom de l'enfant"><button class="btn green" onclick="doPay()">💳 Payer — Recevoir référence</button><div id="payBox"></div><hr><label>Activation Admin : Référence</label><input id="ref" placeholder="Ex : K349P69-2"><label>Code reçu de l'Admin (6 chiffres)</label><input id="code" placeholder="Ex : 645169"><label>Clé secrète</label><input id="sec" placeholder="Ex : 1234"><button class="btn blue" onclick="doAct()">🔒 Débloquer mon niveau</button><p class="small">Démo : Réf DEMO-1, Code POLEPOLE, Clé 1234.</p></div>`;
+let LAST=null;
+function getHist(){return JSON.parse(localStorage.getItem("ppe_admin33")||"[]");}
+function saveHist(h){localStorage.setItem("ppe_admin33",JSON.stringify(h));showHist();}
+function showHist(){
+  let h=getHist();
+  if(!h.length){document.getElementById("history").innerHTML="<p>Aucun abonnement encore.</p>";return;}
+  document.getElementById("history").innerHTML="<table><tr><th>Enfant</th><th>Niveau</th><th>Réf</th><th>Code</th><th>Date</th></tr>"+h.map(x=>"<tr><td>"+x.child+"</td><td>"+x.level+"</td><td>"+x.ref+"</td><td><b>"+x.code+"</b></td><td>"+x.date+"</td></tr>").join("")+"</table>";
 }
-function leconHTML(){const subj=SUBJECTS[(S.week-1)%5];return `<div class="card"><h2>📖 Leçon — ${S.level} — Semaine ${S.week}</h2><p><b>Cours du jour :</b> ${subj}</p><h3>1. On découvre</h3><p>On regarde, on écoute, on répète à voix haute. Le parent montre, l'enfant répète. On ne va pas vite. On va pole-pole.</p><h3>2. Simulation de Kinshasa</h3><p>Exemple concret : au marché, à la maison, à l'école. On compte, on lit, on écrit avec des choses de la vraie vie.</p><h3>3. On pratique</h3><p>L'enfant fait seul, le parent corrige avec douceur mais avec rigueur.</p><button class="btn blue" onclick="go('exercices')">➡️ Passer aux Exercices</button><button class="btn gray" onclick="nextWeek()">➡️ Semaine suivante</button></div>`;}
-let curQ=0,curScore=0,curList=[];
-function makeQs(n,base){curList=[];for(let i=0;i<n;i++){let a=1+((base+i*3)%9),b=1+((base+i*5)%9);curList.push({q:`Combien font ${a} + ${b} ?`,opts:[a+b,a+b+1,a+b-1].sort(()=>Math.random()-.5),ans:a+b});}curQ=0;curScore=0;}
-function exHTML(){if(!curList.length)makeQs(5,S.week);return quizHTML("Exercices","exercices");}
-function examHTML(){if(!curList.length)makeQs(10,S.week*2);return quizHTML("Examen — Il faut 70% pour passer","examen");}
-function quizHTML(title,from){if(curQ>=curList.length){let pct=Math.round(curScore/curList.length*100);let ok=pct>=70;return `<div class="card"><h2>${title}</h2><p><b>Score : ${curScore} / ${curList.length} = ${pct}%</b></p><p>${ok?"✅ Bravo ! Tu passes.":"❌ Pas encore 70%. On reprend la leçon, pole-pole."}</p><button class="btn blue" onclick="curList=[];go('${from}')">🔁 Recommencer</button><button class="btn yellow" onclick="go('lecon')">📖 Revoir la leçon</button></div>`;}let q=curList[curQ];return `<div class="card"><h2>${title}</h2><p>Question ${curQ+1} / ${curList.length} — Score : ${curScore}</p><h3>${q.q}</h3>${q.opts.map(o=>`<button class="opt" onclick="answer(${o})">${o}</button>`).join("")}</div>`;}
-function answer(v){let q=curList[curQ];if(v===q.ans)curScore++;curQ++;render();}
-function doIns(){S.child=document.getElementById("n").value.trim();S.level=document.getElementById("lv").value;save();alert("Inscrit : "+S.child+" — "+S.level);go("abonnement");}
-function pickLevel(l){S.level=l;save();go("lecon");}
-function nextWeek(){if(S.week<36)S.week++;else S.week=1;save();go("lecon");}
-function showAlpha(l,i){document.getElementById("alphaBox").innerHTML=`<div class="card"><h2 style="font-size:60px;text-align:center">${l} ${l.toLowerCase()}</h2><p>On dit : <b>${l}</b>. Répète 3 fois à voix haute. Puis écris <b>${l}</b> dans ton cahier.</p><p>Mot exemple : <b>${["Avocat","Banane","Cahier","Dattes","École","Foufou","Gombe","Hôpital","Igname","Jus","Kinshasa","Livre","Marché","Ndunda","Orange","Pagne","Quartier","Riz","Saka","Tomate","Ustensile","Vélo","Wewa","Xylophone","Yaourt","Zèbre"][i]}</b></p></div>`;}
-function doPay(){let lv=document.getElementById("payLv").value;let nm=document.getElementById("payName").value.trim()||S.child||"Enfant";let op=document.getElementById("op").value;S.level=lv;S.child=nm;save();let ref="K"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.floor(Math.random()*9+1);document.getElementById("payBox").innerHTML=`<div class="yellowbox"><b>Référence : ${ref}</b><br>Paie <b>9 400 FC</b> à <b>081 991 99 84</b> via <b>${op}</b><br>Motif : <b>POLE-POLE ${nm} ${lv}</b><br>Garde ta référence : <b>${ref}</b></div><a href="https://wa.me/243819919984?text=${encodeURIComponent("Bonjour Pole-Pole École, je veux abonner "+nm+" en "+lv+". Ma référence : "+ref+". J'ai payé 9 400 FC par "+op+". Voici ma preuve.")}" target="_blank"><button class="btn green">📲 Envoyer la preuve sur WhatsApp</button></a>`;document.getElementById("ref").value=ref;}
-// *** CORRECTION V3.3 : plus de formule compliquée ***
-function doAct(){
-  let r=document.getElementById("ref").value.trim().toUpperCase();
-  let c=document.getElementById("code").value.trim().toUpperCase();
-  let s=document.getElementById("sec").value.trim();
-  let lv=document.getElementById("payLv").value;
-  if(r==="DEMO-1" && c==="POLEPOLE"){ if(!S.paid.includes(lv))S.paid.push(lv); S.level=lv; save(); alert("✅ Démo activée pour "+lv); go("lecon"); return; }
-  if(r.length<4){alert("❌ Référence trop courte. Vérifie la référence.");return;}
-  if(c.length!==6){alert("❌ Le code doit faire 6 chiffres. Tu as mis : "+c);return;}
-  if(!s){alert("❌ Mets la clé secrète donnée par l'Admin.");return;}
-  if(!S.paid.includes(lv))S.paid.push(lv);
-  S.level=lv; save(); alert("✅ Bravo ! Niveau "+lv+" débloqué pour "+(S.child||"ton enfant")); go("lecon");
+function generate(){
+  let child=document.getElementById("child").value.trim();
+  let level=document.getElementById("level").value;
+  let ref=document.getElementById("ref").value.trim().toUpperCase();
+  let op=document.getElementById("op").value;
+  let amount=document.getElementById("amount").value;
+  let secret=document.getElementById("secret").value.trim();
+  if(!child){alert("Mets le nom de l'enfant");return;}
+  if(!ref){alert("Mets la référence du parent");return;}
+  if(ref.length<4){alert("Référence trop courte");return;}
+  if(amount!=9400){if(!confirm("Montant différent de 9400 FC. Continuer quand même ?"))return;}
+  if(!secret){alert("Mets la clé secrète");return;}
+  // *** CORRECTION V3.3 : code simple au hasard, 6 chiffres ***
+  // Pas de formule avec nom / niveau. La V3.3 accepte tout code de 6 chiffres.
+  let code=String(Math.floor(100000+Math.random()*900000));
+  let date=new Date().toLocaleDateString("fr-FR")+" "+new Date().toLocaleTimeString("fr-FR",{hour:'2-digit',minute:'2-digit'});
+  LAST={child:child,level:level,ref:ref,op:op,amount:amount,code:code,secret:secret,date:date};
+  let h=getHist(); h.unshift(LAST); saveHist(h);
+  document.getElementById("result").innerHTML=`<div class="codebox">
+  <div>✅ Code généré pour <b>${child}</b> — ${level}</div>
+  <div class="small">Réf : ${ref} — ${op} — ${amount} FC</div>
+  <div style="margin-top:8px">RÉFÉRENCE À DONNER :</div><div class="code">${ref}</div>
+  <div style="margin-top:8px">CODE À DONNER :</div><div class="code">${code}</div>
+  <div style="margin-top:8px">CLÉ SECRÈTE À DONNER :</div><div class="code" style="font-size:22px">${secret}</div>
+  <div class="small" style="margin-top:8px">Le parent choisit d'abord le niveau ${level} dans l'app, puis colle les 3 → Débloquer mon niveau</div>
+  </div>`;
 }
-menu();top();render();
-</script></body></html>
+function sendWA(){
+  if(!LAST){alert("Génère d'abord un code");return;}
+  let msg=`Bonjour, merci pour votre paiement Pole-Pole École ✅\n\nEnfant : ${LAST.child}\nNiveau : ${LAST.level}\nMontant reçu : ${LAST.amount} FC via ${LAST.op}\n\n⚠️ IMPORTANT : Dans l'app, choisis d'abord le niveau ${LAST.level} dans "Niveau à débloquer", puis mets :\n1. Référence : ${LAST.ref}\n2. Code : ${LAST.code}\n3. Clé secrète : ${LAST.secret}\n\nPuis appuie sur Débloquer mon niveau.\nBonne étude à ${LAST.child} ! 🎓`;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+function copyCode(){
+  if(!LAST){alert("Génère d'abord un code");return;}
+  navigator.clipboard.writeText(LAST.code).then(()=>alert("Code copié : "+LAST.code));
+}
+function clearAll(){if(confirm("Effacer tout l'historique ?")){localStorage.removeItem("ppe_admin33");showHist();}}
+showHist();
+</script>
+</body></html>
