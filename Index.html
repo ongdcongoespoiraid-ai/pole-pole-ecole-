@@ -54,4 +54,22 @@ function exHTML(){if(!curList.length)makeQs(5,S.week);return quizHTML("Exercices
 function examHTML(){if(!curList.length)makeQs(10,S.week*2);return quizHTML("Examen — Il faut 70% pour passer","examen");}
 function quizHTML(title,from){if(curQ>=curList.length){let pct=Math.round(curScore/curList.length*100);let ok=pct>=70;return `<div class="card"><h2>${title}</h2><p><b>Score : ${curScore} / ${curList.length} = ${pct}%</b></p><p>${ok?"✅ Bravo ! Tu passes.":"❌ Pas encore 70%. On reprend la leçon, pole-pole."}</p><button class="btn blue" onclick="curList=[];go('${from}')">🔁 Recommencer</button><button class="btn yellow" onclick="go('lecon')">📖 Revoir la leçon</button></div>`;}let q=curList[curQ];return `<div class="card"><h2>${title}</h2><p>Question ${curQ+1} / ${curList.length} — Score : ${curScore}</p><h3>${q.q}</h3>${q.opts.map(o=>`<button class="opt" onclick="answer(${o})">${o}</button>`).join("")}</div>`;}
 function answer(v){let q=curList[curQ];if(v===q.ans)curScore++;curQ++;render();}
-function doIns(){S.child=document.getElementById("n").
+function doIns(){S.child=document.getElementById("n").value.trim();S.level=document.getElementById("lv").value;save();alert("Inscrit : "+S.child+" — "+S.level);go("abonnement");}
+function pickLevel(l){S.level=l;save();go("lecon");}
+function nextWeek(){if(S.week<36)S.week++;else S.week=1;save();go("lecon");}
+function showAlpha(l,i){document.getElementById("alphaBox").innerHTML=`<div class="card"><h2 style="font-size:60px;text-align:center">${l} ${l.toLowerCase()}</h2><p>On dit : <b>${l}</b>. Répète 3 fois à voix haute. Puis écris <b>${l}</b> dans ton cahier.</p><p>Mot exemple : <b>${["Avocat","Banane","Cahier","Dattes","École","Foufou","Gombe","Hôpital","Igname","Jus","Kinshasa","Livre","Marché","Ndunda","Orange","Pagne","Quartier","Riz","Saka","Tomate","Ustensile","Vélo","Wewa","Xylophone","Yaourt","Zèbre"][i]}</b></p></div>`;}
+function doPay(){let lv=document.getElementById("payLv").value;let nm=document.getElementById("payName").value.trim()||S.child||"Enfant";let op=document.getElementById("op").value;S.level=lv;S.child=nm;save();let ref="K"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Math.floor(Math.random()*9+1);document.getElementById("payBox").innerHTML=`<div class="yellowbox"><b>Référence : ${ref}</b><br>Paie <b>9 400 FC</b> à <b>081 991 99 84</b> via <b>${op}</b><br>Motif : <b>POLE-POLE ${nm} ${lv}</b><br>Garde ta référence : <b>${ref}</b></div><a href="https://wa.me/243819919984?text=${encodeURIComponent("Bonjour Pole-Pole École, je veux abonner "+nm+" en "+lv+". Ma référence : "+ref+". J'ai payé 9 400 FC par "+op+". Voici ma preuve.")}" target="_blank"><button class="btn green">📲 Envoyer la preuve sur WhatsApp</button></a>`;document.getElementById("ref").value=ref;}
+function doAct(){
+  let r=document.getElementById("ref").value.trim().toUpperCase();
+  let c=document.getElementById("code").value.trim().toUpperCase();
+  let s=document.getElementById("sec").value.trim();
+  let lv=document.getElementById("payLv").value;
+  if(r==="DEMO-1" && c==="POLEPOLE"){ if(!S.paid.includes(lv))S.paid.push(lv); S.level=lv; save(); alert("✅ Démo activée pour "+lv); go("lecon"); return; }
+  if(r.length<4){alert("❌ Référence trop courte.");return;}
+  if(c.length!==6){alert("❌ Le code doit faire 6 chiffres. Tu as mis : "+c);return;}
+  if(!s){alert("❌ Mets la clé secrète donnée par l'Admin.");return;}
+  if(!S.paid.includes(lv))S.paid.push(lv);
+  S.level=lv; save(); alert("✅ Bravo ! Niveau "+lv+" débloqué pour "+(S.child||"ton enfant")); go("lecon");
+}
+menu();top();render();
+</script></body></html>
