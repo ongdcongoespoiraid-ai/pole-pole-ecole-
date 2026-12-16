@@ -1,72 +1,97 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1ere - Pole-Pole Ecole V4</title>
-<style>body{margin:0;font-family:Arial;background:#fff7e0}header{background:#1e40af;color:#fff;padding:14px;text-align:center}main{padding:12px;max-width:800px;margin:auto}.card{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:12px}.btn{display:block;width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;font-size:16px;margin-top:8px;text-align:center;text-decoration:none}.blue{background:#1e40af;color:#fff}.yellow{background:#facc15}.green{background:#16a34a;color:#fff}.audio{background:#f97316;color:#fff}details{border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0}summary{font-weight:700;cursor:pointer}.small{font-size:13px;color:#555}.tag{display:inline-block;background:#dbeafe;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}</style></head>
+<html lang="fr"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1eme - Pole-Pole Ecole V4.2</title>
+<style>body{margin:0;font-family:Arial;background:#fff7e0}header{background:#1e40af;color:#fff;padding:14px;text-align:center}main{padding:12px;max-width:820px;margin:auto}.card{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:12px}.btn{display:block;width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;font-size:16px;margin-top:8px;text-align:center;text-decoration:none;cursor:pointer}.blue{background:#1e40af;color:#fff}.yellow{background:#facc15}.green{background:#16a34a;color:#fff}.orange{background:#f97316;color:#fff}.audio{background:#f97316;color:#fff}.test{background:#7c3aed;color:#fff}details{border:1px solid #ddd;border-radius:10px;padding:10px;margin:6px 0}summary{font-weight:700;cursor:pointer}.small{font-size:13px;color:#555}.tag{display:inline-block;background:#dbeafe;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}.hour{background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:12px;margin:10px 0}.warn{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px;margin:10px 0}.qcm{background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:10px;margin:8px 0}</style></head>
 <body>
-<header><h1>1ere - Elementaire - Pole-Pole Ecole V4</h1><p>Tuteur serieux - 36 semaines - 3 trimestres - 70% pour passer</p><a href="index.html" style="color:#fff">← Retour a l'accueil</a></header>
+<header><h1>1ère primaire - Pole-Pole École V4.2</h1><p>Leçons normales de 1ère - 36 semaines - 70% pour passer en 2ème</p><a href="index.html" style="color:#fff">← Retour à l'accueil</a></header>
 <main>
-<div class="card"><h2>Programme de 1ere - Toutes les branches</h2><p><b>Trimestre 1 Sem.1-12 :</b> Bases - Alphabet, Sons, Comptage 1-10<br><b>Trimestre 2 Sem.13-24 :</b> Lecture de syllabes, Ecriture, Comptage 1-20, Problemes<br><b>Trimestre 3 Sem.25-36 :</b> Lecture courante, Dictee, Calcul, Revision generale</p><p><span class="tag">Francais</span> <span class="tag">Mathematiques</span> <span class="tag">Eveil / Sciences</span> <span class="tag">Histoire-Geo</span> <span class="tag">Civisme / Morale</span> <span class="tag">Langues nationales</span> <span class="tag">Dessin / Chant</span></p><p class="small">Methode pour CHAQUE lecon : 1 Objectif - 2 Decouverte + Audio - 3 Simulation Kinshasa - 4 Pratique - 5 Exercices - 6 Interrogation 70%. Si moins de 70%, on reprend.</p></div>
-
-<div class="card"><h2>🔤 BRANCHE 1 : Francais - Lecture / Alphabet - Module 0 obligatoire</h2><p>Un enfant quasi-zero commence TOUJOURS ici. On ne saute pas une lettre.</p>
-<details><summary>Lecon 1 : Lettre A - A comme Avocat 🔊</summary><p><b>Objectif :</b> Reconnaitre A, dire A, ecrire A.</p><button class="btn audio" onclick="parle('A. A comme Avocat. Repete : A, A, A.')">🔊 Ecouter : A comme Avocat</button><p><b>Decouverte :</b> Montre A en grand. L'enfant trace A en l'air avec le doigt.</p><p><b>Simulation :</b> Au marche de Kinshasa, Maman achete un Avocat. A - Avocat.</p><p><b>Pratique :</b> Ecris A 5 fois dans ton cahier. Trouve 2 mots avec A : Avocat, Ananas.</p><p><b>Interrogation :</b> Montre A parmi B, C, A. Si l'enfant se trompe, on reprend. Pas de passage a B si A n'est pas connu.</p></details>
-<details><summary>Lecon 2 : Lettre B - B comme Banane 🔊</summary><p><b>Objectif :</b> Reconnaitre B.</p><button class="btn audio" onclick="parle('B. B comme Banane. Repete : B, B, B.')">🔊 Ecouter : B comme Banane</button><p><b>Simulation :</b> Au marche, Banane a 500 FC. B - Banane.</p><p><b>Pratique :</b> Ecris B 5 fois. Mots : Banane, Bebe.</p></details>
-<details><summary>Lecon 3 : Lettre C - C comme Cacao</summary><p><b>Objectif :</b> Reconnaitre C. Mot : Cacao, Cahier.</p><button class="btn audio" onclick="parle('C. C comme Cacao. Cacao. Cahier.')">🔊 Ecouter</button></details>
-<details><summary>Lecon 4 : Syllabes MA - MA - MAMA</summary><p><b>Objectif :</b> Lire MA, puis MAMA.</p><button class="btn audio" onclick="parle('Ma. Ma. Mama. Mama.')">🔊 Ecouter : MA - MAMA</button><p><b>Simulation :</b> A la maison, MAMA prepare le foufou. On lit MAMA sur le cahier.</p><p><b>Exercices :</b> Lis : MA, MI, MO, MU. Puis : MAMA, MIMI.</p></details>
-<details><summary>Lecon 5 : Syllabes PA - PA - PAPA</summary><p><b>Objectif :</b> Lire PA, PAPA.</p><button class="btn audio" onclick="parle('Pa. Pa. Papa. Papa.')">🔊 Ecouter : PA - PAPA</button><p><b>Simulation :</b> PAPA rentre du travail a Gombe.</p></details>
-<details><summary>Lecons 6 a 15 : Toutes les lettres D a Z + Lecture de phrases simples</summary><p>D comme Dattes, E comme Ecole, F comme Foufou, G comme Gombe, H comme Hopital, I comme Igname, J comme Jus, K comme Kinshasa, L comme Livre, M comme Marche, N comme Ndunda, O comme Orange, P comme Pagne, Q comme Quartier, R comme Riz, S comme Saka, T comme Tomate, U comme Ustensile, V comme Velo, W comme Wewa, X comme Xylophone, Y comme Yaourt, Z comme Zebre. Chaque lettre = 1 lecon complete avec audio, simulation, ecriture, interrogation.</p><p><b>Semaine 12 :</b> Lecture de phrases : MAMA AIME PAPA. PAPA VA AU MARCHE.</p></details>
+<div class="card"><h2>🔊 TEST DE LA VOIX</h2><button class="btn test" onclick="parle('Bonjour. Je suis Pole-Pole École. Tu vas réussir, pole-pole.')">🔊 TESTER LA VOIX</button><p class="small">Si tu n'entends rien : monte le volume, ferme Chrome, rouvre.</p></div>
+<div class="card" id="blocEssai" style="display:none;background:#fffbeb;border:2px solid #f59e0b"><b>🎁 MODE ESSAI GRATUIT - 1ère leçon seulement</b><br><span class="small">Tu es en essai gratuit. Tu vois la Leçon 1. Pour les autres leçons + interrogations + examens, il faut l'abonnement de ce niveau : 9 400 FC. Va à l'accueil → Abonnement.</span><br><a class="btn green" href="index.html" style="margin-top:8px">S'ABONNER - 9 400 FC</a></div>
+<div class="card" id="blocVerrouille" style="display:none;background:#fef2f2;border:2px solid #ef4444"><b>🔒 NIVEAU VERROUILLÉ</b><br><span class="small">Inscris-toi gratuitement, fais la 1ère leçon, puis abonne-toi pour débloquer tout le niveau.</span><br><a class="btn blue" href="index.html" style="margin-top:8px">RETOUR À L'ACCUEIL</a></div>
+<div class="card" style="background:#eff6ff;border:2px solid #1e40af"><b>📅 CALENDRIER STRICT DE CE NIVEAU</b><br><span class="small">Trimestre 1 : Sem. 1-12 - Leçons 1 à 5. Trimestre 2 : Sem. 13-24 - Leçons 6 à 10. Trimestre 3 : Sem. 25-36 - Leçons 11 à 15. <b>On ne passe pas à la leçon suivante si on n'a pas appris la précédente. Validation à 70% minimum.</b> 6 jours / semaine, 6 heures / jour, 5 cours / jour. Samedi : révision + interrogation.</span><br><span class="small" id="progNiveau"></span></div>
+<div class="card"><h2>Programme de 1ème</h2><p><b>Trimestre 1 :</b> Sem. 1-12 - Leçons 1 à 5. <b>Trimestre 2 :</b> Sem. 13-24 - Leçons 6 à 10. <b>Trimestre 3 :</b> Sem. 25-36 - Leçons 11 à 15 + Révision générale.</p><p><span class="tag">Français</span> <span class="tag">Maths</span> <span class="tag">Sciences</span> <span class="tag">Histoire-Géo</span> <span class="tag">Civisme</span> <span class="tag">Anglais</span> <span class="tag">Lingala - 1h</span></p><p class="small">Méthode : 1 Objectif - 2 Découverte + Audio - 3 Simulation à Kinshasa - 4 Pratique guidée - 5 Pratique seul - 6 Exercices - 7 Interrogation 70%. Écriture : <b>marché</b> avec accent.</p></div><div class="card"><h2>📖 BRANCHE 1 : Français - Lecture, Écriture</h2>
+<details><summary>Leçon 1 : Les voyelles A E I O U</summary><p><b>Objectif :</b> Objectif : Reconnaître et dire A E I O U. Mots : papa, maman, école. Écoute et répète.</p><button class="btn audio" onclick="parle('A, E, I, O, U. Papa, maman, école.')">🔊 Écouter</button><p><b>Pratique guidée :</b> L'enseignant / le parent lit avec l'élève, l'élève répète à voix haute, puis l'élève fait seul.</p><p><b>Exercices :</b> 1. Répète 3 fois à voix haute. 2. Écris 5 fois dans le cahier. 3. Fais 5 exercices dans le cahier. 4. Réponds à 5 questions.</p><p><b>Interrogation :</b> 10 questions. Il faut 7 bonnes réponses = 70% pour valider.</p><button class="btn green" onclick="validerLecon(1)">✅ VALIDER LA LEÇON 1 (70% minimum)</button></details>
+<details><summary>Leçons suivantes de cette branche - Sem. suivantes</summary><p>On travaille la même branche chaque semaine, avec des exercices plus difficiles, selon le calendrier strict. On ne passe pas à la leçon suivante sans avoir validé la précédente.</p></details>
+</div><div class="card"><h2>✍️ BRANCHE 2 : Grammaire + Écriture</h2>
+<details><summary>Leçon 2 : Écrire son nom et former des syllabes</summary><p><b>Objectif :</b> Objectif : Écrire son prénom, former ba, be, bi, bo, bu. Exercice : ba - baba, ma - mama.</p><button class="btn audio" onclick="parle('Ba, be, bi, bo, bu. Baba, mama.')">🔊 Écouter</button><p><b>Pratique guidée :</b> L'enseignant / le parent lit avec l'élève, l'élève répète à voix haute, puis l'élève fait seul.</p><p><b>Exercices :</b> 1. Répète 3 fois à voix haute. 2. Écris 5 fois dans le cahier. 3. Fais 5 exercices dans le cahier. 4. Réponds à 5 questions.</p><p><b>Interrogation :</b> 10 questions. Il faut 7 bonnes réponses = 70% pour valider.</p><button class="btn green" onclick="validerLecon(2)">✅ VALIDER LA LEÇON 2 (70% minimum)</button></details>
+<details><summary>Leçons suivantes de cette branche - Sem. suivantes</summary><p>On travaille la même branche chaque semaine, avec des exercices plus difficiles, selon le calendrier strict. On ne passe pas à la leçon suivante sans avoir validé la précédente.</p></details>
+</div><div class="card"><h2>🔢 BRANCHE 3 : Mathématiques</h2>
+<details><summary>Leçon 3 : Compter 1 à 10 et calculer 1+1</summary><p><b>Objectif :</b> Objectif : Compter 1 à 10, addition simple. Simulation au marché : 1 tomate + 1 tomate = 2 tomates.</p><button class="btn audio" onclick="parle('Un plus un égal deux.')">🔊 Écouter</button><p><b>Pratique guidée :</b> L'enseignant / le parent lit avec l'élève, l'élève répète à voix haute, puis l'élève fait seul.</p><p><b>Exercices :</b> 1. Répète 3 fois à voix haute. 2. Écris 5 fois dans le cahier. 3. Fais 5 exercices dans le cahier. 4. Réponds à 5 questions.</p><p><b>Interrogation :</b> 10 questions. Il faut 7 bonnes réponses = 70% pour valider.</p><button class="btn green" onclick="validerLecon(3)">✅ VALIDER LA LEÇON 3 (70% minimum)</button></details>
+<details><summary>Leçons suivantes de cette branche - Sem. suivantes</summary><p>On travaille la même branche chaque semaine, avec des exercices plus difficiles, selon le calendrier strict. On ne passe pas à la leçon suivante sans avoir validé la précédente.</p></details>
+</div><div class="card"><h2>🌍 BRANCHE 4 : Sciences + Histoire-Géo</h2>
+<details><summary>Leçon 4 : Mon corps, ma famille, mon quartier</summary><p><b>Objectif :</b> Objectif : Nommer tête, bras, jambes. Famille : papa, maman, frère, sœur. Quartier : maison, école, marché.</p><button class="btn audio" onclick="parle('Tête, bras, jambes. Maison, école, marché.')">🔊 Écouter</button><p><b>Pratique guidée :</b> L'enseignant / le parent lit avec l'élève, l'élève répète à voix haute, puis l'élève fait seul.</p><p><b>Exercices :</b> 1. Répète 3 fois à voix haute. 2. Écris 5 fois dans le cahier. 3. Fais 5 exercices dans le cahier. 4. Réponds à 5 questions.</p><p><b>Interrogation :</b> 10 questions. Il faut 7 bonnes réponses = 70% pour valider.</p><button class="btn green" onclick="validerLecon(4)">✅ VALIDER LA LEÇON 4 (70% minimum)</button></details>
+<details><summary>Leçons suivantes de cette branche - Sem. suivantes</summary><p>On travaille la même branche chaque semaine, avec des exercices plus difficiles, selon le calendrier strict. On ne passe pas à la leçon suivante sans avoir validé la précédente.</p></details>
+</div><div class="card"><h2>🤝 BRANCHE 5 : Civisme</h2>
+<details><summary>Leçon 5 : Respect, politesse, hygiène</summary><p><b>Objectif :</b> Objectif : Dire bonjour, merci, au revoir. Se laver les mains. Ne pas jeter au sol.</p><button class="btn audio" onclick="parle('Bonjour, merci, au revoir.')">🔊 Écouter</button><p><b>Pratique guidée :</b> L'enseignant / le parent lit avec l'élève, l'élève répète à voix haute, puis l'élève fait seul.</p><p><b>Exercices :</b> 1. Répète 3 fois à voix haute. 2. Écris 5 fois dans le cahier. 3. Fais 5 exercices dans le cahier. 4. Réponds à 5 questions.</p><p><b>Interrogation :</b> 10 questions. Il faut 7 bonnes réponses = 70% pour valider.</p><button class="btn green" onclick="validerLecon(5)">✅ VALIDER LA LEÇON 5 (70% minimum)</button></details>
+<details><summary>Leçons suivantes de cette branche - Sem. suivantes</summary><p>On travaille la même branche chaque semaine, avec des exercices plus difficiles, selon le calendrier strict. On ne passe pas à la leçon suivante sans avoir validé la précédente.</p></details>
+</div><div class="card"><h2>🇬🇧 BRANCHE 6 : Anglais - Découverte</h2>
+<details><summary>Leçon 6 : Hello, Good morning</summary><p><b>Objectif :</b> Objectif : Dire Hello, Good morning. My name is ...</p><button class="btn audio" onclick="parle('Hello. Good morning. My name is.')">🔊 Écouter</button><p><b>Pratique guidée :</b> L'enseignant / le parent lit avec l'élève, l'élève répète à voix haute, puis l'élève fait seul.</p><p><b>Exercices :</b> 1. Répète 3 fois à voix haute. 2. Écris 5 fois dans le cahier. 3. Fais 5 exercices dans le cahier. 4. Réponds à 5 questions.</p><p><b>Interrogation :</b> 10 questions. Il faut 7 bonnes réponses = 70% pour valider.</p><button class="btn green" onclick="validerLecon(6)">✅ VALIDER LA LEÇON 6 (70% minimum)</button></details>
+<details><summary>Leçons suivantes de cette branche - Sem. suivantes</summary><p>On travaille la même branche chaque semaine, avec des exercices plus difficiles, selon le calendrier strict. On ne passe pas à la leçon suivante sans avoir validé la précédente.</p></details>
+</div><div class="card"><h2>🗣️ Langue nationale : Lingala - 1 HEURE par semaine</h2>
+<div class="hour"><b>⏰ 1 heure par semaine - Lingala seulement.</b><br>On garde le Lingala en lieu et place des autres langues, pour éviter les mauvaises traductions littérales. Oral simple et vérifiable : saluer, se présenter, compter, dire merci, demander le prix au marché, dire au revoir.</div>
+<details><summary>Leçon 1 : Saluer et se présenter en Lingala</summary><p><b>Mbote = Bonjour.</b><br><b>Nkombo na ngai ezali ... = Je m'appelle ...</b></p><button class="btn audio" onclick="parle('Mbote. Nkombo na ngai ezali.')">🔊 Écouter : Mbote</button><button class="btn green" onclick="validerLecon(7)">✅ VALIDER LA LEÇON 7 - Lingala (70% minimum)</button></details>
+<details><summary>Leçon 2 : Compter et demander le prix au marché</summary><p><b>Compter :</b> Moko, Mibale, Misato, Minei, Mitano.<br><b>Au marché :</b> Ezali boni ? = Combien ça coûte ?<br><b>Merci :</b> Matondi. On écrit <b>marché</b> avec accent.</p><button class="btn audio" onclick="parle('Moko, mibale, misato, minei, mitano. Ezali boni? Matondi.')">🔊 Écouter : Compter + marché</button></details>
+<details><summary>Leçons 3 à 15 : Famille, école, maison - Phrases courtes en Lingala</summary><p>Chaque semaine : 1 thème, phrases courtes en Lingala, répétition à voix haute, jeu de rôle. Pas de long texte inventé.</p></details>
 </div>
-
-<div class="card"><h2>✍️ BRANCHE 2 : Francais - Ecriture / Dictee</h2>
-<details><summary>Lecon 1 : Tenir le crayon + Ecrire son prenom</summary><p><b>Objectif :</b> Ecrire son prenom en majuscules.</p><button class="btn audio" onclick="parle('Ecris ton prenom. Lentement. Pole-pole.')">🔊 Ecouter</button><p><b>Pratique :</b> Le parent ecrit le prenom en pointilles, l'enfant repasse.</p></details>
-<details><summary>Lecon 2 : Copie de mots : MAMA, PAPA, ECOLE</summary><p><b>Objectif :</b> Copier sans oublier une lettre.</p></details>
-<details><summary>Lecon 3 : Dictee de syllabes : MA, PA, BA</summary><p><b>Objectif :</b> Ecrire ce qu'on entend. Le parent dit MA, l'enfant ecrit MA.</p><button class="btn audio" onclick="parle('Dictee. Ecris : Ma. Pa. Ba.')">🔊 Ecouter la dictee</button></details>
-<details><summary>Lecons 4 a 15 : Phrases, ponctuation, dictee de phrases simples</summary><p>Ex : Maman va au marche. Papa est a la maison. L'ecole est a Kinshasa.</p></details>
-</div>
-
-<div class="card"><h2>🔢 BRANCHE 3 : Mathematiques - Comptage / Calcul</h2>
-<details><summary>Lecon 1 : Compter 1 a 5 avec les doigts et les mangues</summary><p><b>Objectif :</b> Compter 1,2,3,4,5 sans se tromper.</p><button class="btn audio" onclick="parle('Un, deux, trois, quatre, cinq. Compte avec moi.')">🔊 Ecouter : 1 a 5</button><p><b>Simulation :</b> Maman met 5 mangues sur la table. On compte ensemble.</p></details>
-<details><summary>Lecon 2 : Compter 1 a 10 - Les tomates du marche</summary><p><b>Objectif :</b> Compter jusqu'a 10.</p><button class="btn audio" onclick="parle('Un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix.')">🔊 Ecouter : 1 a 10</button></details>
-<details><summary>Lecon 3 : Addition 2 + 3 = 5</summary><p><b>Objectif :</b> Comprendre +.</p><p><b>Simulation :</b> Tu as 2 bonbons, Papa te donne 3 bonbons. Tu as 5 bonbons. 2 + 3 = 5.</p><button class="btn audio" onclick="parle('Deux plus trois egal cinq.')">🔊 Ecouter</button></details>
-<details><summary>Lecon 4 : Soustraction 5 - 2 = 3</summary><p><b>Simulation :</b> Tu as 5 bonbons, tu donnes 2 a ta soeur. Il reste 3. 5 - 2 = 3.</p></details>
-<details><summary>Lecons 5 a 15 : Comptage 1 a 20, Addition et soustraction jusqu'a 20, Problemes de marche</summary><p>Ex : Maman achete 3 tomates a 500 FC et 2 oignons a 500 FC. Total ? 1500 + 1000 = 2500 FC. On compte avec des vrais billets.</p></details>
-</div>
-
-<div class="card"><h2>🌍 BRANCHE 4 : Eveil / Sciences + Histoire-Geo</h2>
-<details><summary>Lecon 1 : Mon corps - Tete, bras, jambes</summary><p><b>Objectif :</b> Nommer les parties du corps.</p><button class="btn audio" onclick="parle('Tete, yeux, nez, bouche, bras, jambes.')">🔊 Ecouter</button></details>
-<details><summary>Lecon 2 : Ma famille, ma maison, mon quartier</summary><p><b>Objectif :</b> Dire : Je m'appelle..., j'habite a Kinshasa, mon quartier c'est...</p></details>
-<details><summary>Lecon 3 : Le fleuve Congo, la ville de Kinshasa</summary><p><b>Objectif :</b> Savoir que Kinshasa est la capitale de la RDC, au bord du fleuve Congo.</p></details>
-<details><summary>Lecons 4 a 15 : Plantes, animaux, eau propre, hygiene, saisons</summary><p>Ex : On se lave les mains avant de manger. On boit de l'eau propre.</p></details>
-</div>
-
-<div class="card"><h2>🤝 BRANCHE 5 : Civisme / Morale / Education a la vie</h2>
-<details><summary>Lecon 1 : Bonjour, Merci, S'il te plait, Pardon</summary><p><b>Objectif :</b> Utiliser les mots de politesse.</p><button class="btn audio" onclick="parle('Bonjour. Merci. Sil te plait. Pardon.')">🔊 Ecouter</button></details>
-<details><summary>Lecon 2 : Respecter les ainés, aider a la maison</summary><p><b>Simulation :</b> A la maison, l'enfant aide Maman a ranger.</p></details>
-<details><summary>Lecons 3 a 15 : Ne pas mentir, ne pas voler, partager, securite sur la route</summary><p>Ex : On traverse la route en regardant a gauche et a droite.</p></details>
-</div>
-
-<div class="card"><h2>🗣️ BRANCHE 6 : Langues nationales - Lingala / Swahili / Kikongo / Tshiluba</h2>
-<details><summary>Lecon 1 : Lingala - Mbote, Nkombo na ngai ...</summary><p><b>Objectif :</b> Dire bonjour et son nom en Lingala.</p><button class="btn audio" onclick="parle('Mbote. Nkombo na ngai.')">🔊 Ecouter : Mbote</button><p><b>Traduction :</b> Mbote = Bonjour. Nkombo na ngai = Mon nom c'est...</p></details>
-<details><summary>Lecon 2 : Lingala - Compter 1 a 5 : Moko, Mibale, Misato, Minei, Mitano</summary><p><button class="btn audio" onclick="parle('Moko, mibale, misato, minei, mitano.')">🔊 Ecouter : Compter en Lingala</button></details>
-<details><summary>Lecon 3 : Swahili - Jambo, Jina langu ni ...</summary><p><b>Traduction :</b> Jambo = Bonjour. Jina langu ni = Mon nom c'est...</p><button class="btn audio" onclick="parle('Jambo. Jina langu ni.')">🔊 Ecouter : Jambo</button></details>
-<details><summary>Lecon 4 : Kikongo - Mbote, Tshiluba - Mbote</summary><p>Chaque langue nationale a sa salutation. On apprend a saluer dans les 4 langues.</p></details>
-<details><summary>Lecons 5 a 15 : Phrases de tous les jours dans les 4 langues</summary><p>Ex : Merci, S'il te plait, Au revoir, en Lingala, Swahili, Kikongo, Tshiluba.</p></details>
-</div>
-
-<div class="card"><h2>🎨 BRANCHE 7 : Dessin / Chant / Sport</h2>
-<details><summary>Lecon 1 : Dessiner un cercle, un carre, un triangle</summary><p><b>Objectif :</b> Tracer les formes.</p></details>
-<details><summary>Lecon 2 : Chanter l'alphabet</summary><p><button class="btn audio" onclick="parle('A, B, C, D, E, F, G. Chantons l alphabet.')">🔊 Ecouter : Chant alphabet</button></details>
-</div>
-
-<div class="card"><h2>📝 Examen de 1ere - Il faut 70% pour passer en 2eme</h2>
-<details><summary>1. Lis : MAMA</summary><p><b>MAMA</b> - M - A - M - A</p></details>
-<details><summary>2. Combien font 2 + 3 ?</summary><p><b>Reponse : 5</b></p></details>
-<details><summary>3. Combien font 5 - 2 ?</summary><p><b>Reponse : 3</b></p></details>
-<details><summary>4. Dis Bonjour en Lingala</summary><p><b>Reponse : Mbote</b></p></details>
-<details><summary>5. Ecris ton prenom</summary><p>L'enfant ecrit son prenom seul.</p></details>
-<p class="small">Si moins de 70% : on reprend la 1ere, pole-pole. Pas de honte. On recommence avec le tuteur.</p></div>
-
-<div class="card"><h2>Retour</h2><a class="btn blue" href="index.html">← Retour a l'accueil</a><a class="btn yellow" href="niveau2.html">Aller en 2eme →</a></div>
+<div class="card"><h2>📝 Interrogation + Examen de trimestre</h2><p>Chaque leçon : interrogation à 70%. Chaque trimestre : examen à 70%. Examen final : 70% pour passer en 2ème. Si moins de 70%, on reprend la leçon ou le trimestre, pole-pole.</p></div><div class="card"><h2>Retour</h2><a class="btn blue" href="index.html">← Retour à l'accueil</a></div>
 </main>
 <script>
-function parle(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=0.8;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){alert("Audio non disponible sur ce telephone. Lis a voix haute : "+t);}}
-</script></body></html>
+function parle(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=0.85;speechSynthesis.speak(u);}catch(e){alert(t);}}
+(function(){
+  var params=new URLSearchParams(location.search);
+  var isEssai=params.get("essai")==="1";
+  var compte=null; try{compte=JSON.parse(localStorage.getItem("ppe_compte")||"null")}catch(e){}
+  var abo={}; try{abo=JSON.parse(localStorage.getItem("ppe_abo")||"{}")}catch(e){}
+  var prog={}; try{prog=JSON.parse(localStorage.getItem("ppe_prog")||"{}")}catch(e){}
+  var num=location.pathname.match(/niveau(\d)/); var niv=num?num[1]:"";
+  var estAbo=abo["niv"+niv]?true:false;
+  var blocEssai=document.getElementById("blocEssai");
+  var blocVerrouille=document.getElementById("blocVerrouille");
+  var progEl=document.getElementById("progNiveau");
+  var leconValidee=prog["niv"+niv]||0;
+  if(progEl) progEl.innerHTML="<br><b>Progression :</b> Leçon "+leconValidee+" validée. Prochaine leçon : Leçon "+(leconValidee+1)+".";
+  if(estAbo){
+    var details=document.querySelectorAll("details");
+    for(var i=0;i<details.length;i++){ if(i>leconValidee){ details[i].style.display="none"; } }
+    return;
+  }
+  if(!compte){ if(blocVerrouille) blocVerrouille.style.display="block"; return; }
+  if(isEssai){
+    if(blocEssai) blocEssai.style.display="block";
+    var d2=document.querySelectorAll("details");
+    for(var j=1;j<d2.length;j++){ d2[j].style.display="none"; }
+  } else { if(blocVerrouille) blocVerrouille.style.display="block"; }
+})();
+function validerLecon(numLecon){
+  var num=location.pathname.match(/niveau(\d)/); var niv=num?num[1]:"";
+  var prog={}; try{prog=JSON.parse(localStorage.getItem("ppe_prog")||"{}")}catch(e){}
+  var actuel=prog["niv"+niv]||0;
+  if(numLecon!==actuel+1){ alert("On ne saute pas une leçon. Tu dois d'abord valider la Leçon "+(actuel+1)+"."); return; }
+  var note=prompt("Note de l'interrogation de la Leçon "+numLecon+" sur 10 ? Ex : 7 pour 70%. Le parent ou l'enseignant entre la note.");
+  if(note===null) return; note=parseFloat(note);
+  if(isNaN(note)){ alert("Entre une note de 0 à 10."); return; }
+  if(note>=7){ prog["niv"+niv]=numLecon; localStorage.setItem("ppe_prog",JSON.stringify(prog)); alert("Bravo. Leçon "+numLecon+" validée à "+(note*10)+"%. Tu peux passer à la Leçon "+(numLecon+1)+"."); location.reload(); }
+  else { alert("Note : "+(note*10)+"%. Il faut 70% minimum. Reprends la même leçon, pole-pole, et recommence l'interrogation."); }
+}
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
